@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Luyện Nghe Tiếng Anh - Thứ Tự</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 40px; background: #eceff1; }
+        .container { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; max-width: 600px; width: 100%; }
+        #word-display { font-size: 32px; color: #263238; margin: 30px 0; min-height: 80px; font-weight: bold; line-height: 1.4; border-bottom: 2px solid #cfd8dc; padding-bottom: 20px; }
+        .button-group { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .btn-topic { padding: 12px 20px; font-size: 15px; cursor: pointer; background: #2c3e50; color: white; border: none; border-radius: 8px; transition: 0.3s; font-weight: 600; min-width: 150px; }
+        .btn-topic:hover { background: #34495e; transform: translateY(-2px); }
+        .btn-repeat { padding: 12px 25px; font-size: 16px; cursor: pointer; background: #27ae60; color: white; border: none; border-radius: 8px; transition: 0.3s; font-weight: 600; }
+        .btn-repeat:hover { background: #219150; transform: translateY(-2px); }
+        .label { font-size: 14px; color: #546e7a; margin-bottom: 10px; display: block; text-transform: uppercase; letter-spacing: 1px; }
+        #counter { font-size: 12px; color: #90a4ae; margin-top: -15px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="color: #2c3e50;">English Practice (Sequential)</h2>
+    
+    <div id="word-display">Chọn một chủ đề bên dưới</div>
+    <div id="counter">Sẵn sàng</div>
+
+    <span class="label">1. Chọn danh sách (Đọc theo thứ tự):</span>
+    <div class="button-group">
+        <button class="btn-topic" onclick="pickInOrder('personal')">Thông tin cá nhân</button>
+        <button class="btn-topic" onclick="pickInOrder('hobbies')">Sở thích (Hobbies)</button>
+        <button class="btn-topic" onclick="pickInOrder('travel')">Du lịch (Travel)</button>
+        <button class="btn-topic" onclick="pickInOrder('Transportation')">Giao thông (Transportation)</button>
+        <button class="btn-topic" onclick="pickInOrder('Freetime')">Giải trí (Freetime)</button>
+        <button class="btn-topic" onclick="pickInOrder('Study')">Học tập (Study)</button>
+        <button class="btn-topic" onclick="pickInOrder('Family')">Gia đình (Family)</button>
+    </div>
+
+    <span class="label">2. Công cụ hỗ trợ:</span>
+    <div class="button-group">
+        <button class="btn-repeat" onclick="speakCurrent()">🔊 Nghe lại câu này</button>
+    </div>
+</div>
+
+<script>
+    const data = {
+        personal: [
+            "What’s your full name?", "What’s your student number?", "How old are you?",
+            "Where’s your hometown?", "How do you travel to school?", "What’s your major?",
+            "What do you like doing in your free time?", "What would you like to do in the future?"
+        ],
+        Transportation: [
+            "How do you travel to school or work?", "Do you prefer public transportation or private transportation? Why?",
+            "What types of public transport are popular in your hometown?", "Do you think public transport should be free? Why (not)?",
+            "How often do you use public transport (such as bus or taxi)?", "Are there any transport problems in your hometown? What are they?"
+        ],
+        hobbies: [
+            "Do you have any hobbies? What are they?", "Do you have enough time for your hobby? Why?",
+            "Do you spend lots of money on your hobbies? Why?", "How long have you had your hobby?",
+            "What hobby would you like to try in the future?", "What are some popular hobbies in your country?"
+        ],
+        travel: [
+            "Do you like traveling? Why?", "In which season do you prefer to travel?",
+            "What places have you visited up to now?", "What do you like to do when you visit new places?",
+            "Do you like to travel alone or in a group? Why?", "Do you think your hometown is a good place for a holiday? Why?"
+        ],
+        Freetime: [
+            "What do you usually do after school?", "How do you spend your weekends?",
+            "Do you like listening to music? Why?", "What kinds of music do you like?",
+            "Do you prefer staying at home or going out during the evenings? Why?",
+            "What is the importance of leisure time in life?"
+        ],
+        Study: [
+            "Do you get along with your classmates?", "What things do you like most when you study at your school?",
+            "What things do you dislike when you study at your school?", "What would you like to do in the future?",
+            "Why did you choose to study here?", "What are your favorite subjects at university?"
+        ],
+        Family: [
+            "Do you have a large family or a small family?", "Do you want to live with your family in the future?",
+            "Who do you get along with in your family?", "Do you spend much time with your family? Why?",
+            "Who are you most similar to?", "What are your parents like?"
+        ]
+    };
+
+    // QUAN TRỌNG: Khai báo đủ tất cả các chủ đề vào đây
+    const currentIndices = {
+        personal: 0,
+        hobbies: 0,
+        travel: 0,
+        Freetime: 0,
+        Study: 0,
+        Family: 0,
+        Transportation:0
+    };
+
+    let currentSentence = "";
+
+    function pickInOrder(category) {
+        const list = data[category];
+        const index = currentIndices[category];
+        
+        currentSentence = list[index];
+
+        document.getElementById('word-display').innerText = currentSentence;
+        document.getElementById('counter').innerText = `Chủ đề: ${category} - Câu: ${index + 1}/${list.length}`;
+
+        currentIndices[category] = (index + 1) % list.length;
+        speak(currentSentence);
+    }
+
+    function speakCurrent() {
+        if (currentSentence !== "") speak(currentSentence);
+        else alert("Vui lòng chọn chủ đề trước!");
+    }
+
+    function speak(text) {
+        window.speechSynthesis.cancel(); 
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8; // Tốc độ 0.8 nghe sẽ chuẩn và tự nhiên hơn 0.5
+        utterance.pitch = 0.9; 
+
+        const voices = window.speechSynthesis.getVoices();
+        const maleVoice = voices.find(voice => 
+            (voice.name.includes('David') || voice.name.includes('Alex') || voice.name.includes('Male')) && 
+            voice.lang.includes('en')
+        );
+
+        if (maleVoice) utterance.voice = maleVoice;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+</script>
+</body>
+</html>
